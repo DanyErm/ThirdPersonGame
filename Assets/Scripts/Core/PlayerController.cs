@@ -14,12 +14,6 @@ public class PlayerController : MonoBehaviour
     private float _gravity = -9.81f;
     private Vector3 _velocity = Vector3.zero;
 
-    // [SerializeField]
-    // private Transform groundCheck;
-    // [SerializeField]
-    // private float groundDistance = 0.4f;
-    // public LayerMask groundMask;
-    // private bool _isGrounded;
 
     [SerializeField]
     private float turnSmoothTime = 0.1f;
@@ -27,10 +21,14 @@ public class PlayerController : MonoBehaviour
 
     private Transform _cameraTransform;
 
+    [SerializeField] private ParticleSystem jetThrust;
+    ParticleSystem.EmissionModule emission;
+
     void Start()
     {
         _characterController = GetComponent<CharacterController>();
         _cameraTransform = Camera.main.transform;
+        emission = jetThrust.emission;
     }
 
     void Update()
@@ -39,6 +37,10 @@ public class PlayerController : MonoBehaviour
         {
             Move();
             Jump();
+        }
+        else
+        {
+            emission.enabled = false;
         }
     }
 
@@ -62,6 +64,12 @@ public class PlayerController : MonoBehaviour
             Vector3 moveDirection = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
 
             _characterController.Move(moveDirection.normalized * moveSpeed * Time.deltaTime);
+
+            emission.enabled = true;
+        }
+        else
+        {
+            emission.enabled = false;
         }
     }
 

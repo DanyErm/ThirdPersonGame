@@ -10,10 +10,10 @@ GameObject:
   m_Component:
   - component: {fileID: 6138346106569279036}
   - component: {fileID: 8599152094505290846}
-  - component: {fileID: 1769152655025116913}
+  - component: {fileID: -7032287227857549575}
   m_Layer: 0
   m_Name: Coin
-  m_TagString: Untagged
+  m_TagString: Coin
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -55,7 +55,7 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.4
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &1769152655025116913
+--- !u!114 &-7032287227857549575
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -67,6 +67,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 671e439fa8b4c634183cd6839dfc2d57, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Coin
+  animator: {fileID: 3807804122750711035}
 --- !u!1001 &5713714022851176953
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -119,11 +120,40 @@ PrefabInstance:
       propertyPath: m_Name
       value: Coin_Gold_Crown
       objectReference: {fileID: 0}
+    - target: {fileID: 1126470237653282223, guid: 54bbaeb21a67e664fb285a936766772c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1126470237653282223, guid: 54bbaeb21a67e664fb285a936766772c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1505578972186467352}
   m_SourcePrefab: {fileID: 100100000, guid: 54bbaeb21a67e664fb285a936766772c, type: 3}
+--- !u!95 &3807804122750711035 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 8904523617696783618, guid: 54bbaeb21a67e664fb285a936766772c, type: 3}
+  m_PrefabInstance: {fileID: 5713714022851176953}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &4677329164262032470 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1126470237653282223, guid: 54bbaeb21a67e664fb285a936766772c, type: 3}
+  m_PrefabInstance: {fileID: 5713714022851176953}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1505578972186467352
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4677329164262032470}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 729fa386f8c0fc0439c101f6c520d7ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CoinAnimationEvent
 --- !u!4 &5450172192049962732 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 354049456774051605, guid: 54bbaeb21a67e664fb285a936766772c, type: 3}

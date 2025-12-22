@@ -1,14 +1,14 @@
-using TMPro;
+﻿using TMPro;
 using UnityEngine;
 
 public class CoinScoreUI : MonoBehaviour
 {
     [SerializeField] private TMP_Text coinText;
-    private CoinTaker _coinsTaker;
+    private TriggerReactions _coinsTaker;
 
     void Start()
     {
-        _coinsTaker = FindAnyObjectByType<CoinTaker>();
+        _coinsTaker = FindAnyObjectByType<TriggerReactions>();
         _coinsTaker.OnCoinTake += OnCoinTake;
         OnCoinTake();
     }

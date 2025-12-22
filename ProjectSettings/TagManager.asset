@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Coin
   - HiddenPlatform
+  - ExitLevel
   layers:
   - Default
   - TransparentFX
